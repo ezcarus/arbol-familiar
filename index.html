@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Árbol familiar</title><style>html{background:#74101b;color:#edf0f4;font:600 20px/1.4 Georgia,serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}p{max-width:26ch;padding:24px}</style></head>
+<body><p id="m">Abriendo el árbol…</p><script>
+(async()=>{const m=document.getElementById('m');try{
+const h=location.hash.slice(1);if(!h){m.textContent='A este enlace le falta la llave. Pide el enlace completo a quien te lo mandó.';return}
+const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const k=await crypto.subtle.importKey('raw',b(h),'AES-GCM',false,['decrypt']);
+const r=await fetch('arbol.bin',{cache:'no-cache'});if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());
+let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))}catch(e){m.textContent='La llave de este enlace no es correcta. Pide el enlace completo otra vez.';return}
+const s=new TextDecoder().decode(t);document.open();document.write(s);document.close()
+}catch(e){m.textContent='No se pudo abrir. Revisa tu conexión y vuelve a cargar la página.'}})();
+</script></body></html>
